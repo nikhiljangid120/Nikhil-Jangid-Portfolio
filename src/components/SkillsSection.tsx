@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useState } from 'react';
 import { Zap, Server, Globe, Database, Brain, Wrench, Sparkles } from 'lucide-react';
+import { Reveal, SectionHeading } from './CreativeEffects';
 
 interface SkillCategory {
   id: string;
@@ -64,145 +64,18 @@ const skillCategories: SkillCategory[] = [
 
 const exploringSkills = ['Claude Code', 'Antigravity', 'AI Agents'];
 
-const skillVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5 },
-  },
-};
-
-const SkillCard = ({ category, index }: { category: SkillCategory; index: number }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [spot, setSpot] = useState({ x: -400, y: -400 });
-
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = ref.current?.getBoundingClientRect();
-    if (!rect) return;
-    setSpot({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-  };
-
-  return (
-    <motion.div
-      ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={() => setSpot({ x: -400, y: -400 })}
-      className={`relative overflow-hidden rounded-2xl border border-border/60 bg-card/40 p-6 transition-colors duration-300 hover:border-primary/25 ${category.span}`}
-      variants={skillVariants}
-      whileHover={{ y: -3 }}
-      transition={{ delay: index * 0.06 }}
-    >
-      <span
-        className="absolute inset-0 pointer-events-none transition-opacity duration-300"
-        style={{
-          opacity: spot.x < 0 ? 0 : 1,
-          background: `radial-gradient(240px circle at ${spot.x}px ${spot.y}px, rgba(38,235,218,0.07), transparent 70%)`,
-        }}
-      />
-      <div className="relative z-10">
-        <div className="flex items-center justify-between mb-5">
-          <div className="flex items-center gap-3">
-            <div className={`p-2.5 rounded-lg ${category.tileClass}`}>{category.icon}</div>
-            <h3 className="text-base font-semibold text-white">{category.label}</h3>
-          </div>
-          <span className="text-[11px] font-mono text-muted-foreground/70">
-            {category.skills.length} tech
-          </span>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {category.skills.map((skill) => (
-            <span
-              key={skill}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono rounded-md bg-background/60 border border-border/60 text-gray-300 hover:border-primary/40 hover:text-primary transition-colors duration-200 cursor-default select-none"
-            >
-              <span className="w-1 h-1 rounded-full bg-primary/60" />
-              {skill}
-            </span>
-          ))}
-        </div>
+export default function SkillsSection() {
+  const [selected, setSelected] = useState('all');
+  const visible = selected === 'all' ? skillCategories : skillCategories.filter((category) => category.id === selected);
+  return <section id="skills" className="creative-section">
+    <div className="section-container">
+      <SectionHeading number="04" label="Tools of the trade" title="A toolkit with a purpose." description="The technologies I use to move from an idea to a working product. Explore a discipline to see the details." />
+      <div className="mb-8 flex flex-wrap gap-2" aria-label="Explore technical skills">{[{ id: 'all', label: 'The full picture' }, ...skillCategories].map(({ id, label }) => <button key={id} type="button" aria-pressed={selected === id} onClick={() => setSelected(id)} className={`filter-chip ${selected === id ? 'is-active' : ''}`}>{label}</button>)}</div>
+      <p className="mb-5 text-xs text-muted-foreground">Tap a technology to ask John where it appears in my work.</p>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {visible.map((category, index) => <Reveal key={category.id} delay={index * .035} className={selected === 'all' ? category.span : 'md:col-span-2 lg:col-span-3'}><article className="creative-card h-full p-6 md:p-7"><div className="mb-6 flex items-center gap-3"><span className={`creative-icon ${category.tileClass}`}>{category.icon}</span><h3 className="text-lg font-semibold">{category.label}</h3><span className="ml-auto font-mono text-xs text-muted-foreground">0{index + 1}</span></div><div className="flex flex-wrap gap-2">{category.skills.map((skill) => <button key={skill} type="button" className="skill-token" onClick={() => window.dispatchEvent(new CustomEvent('portfolio-chat-open', { detail: `Where does Nikhil use ${skill}?` }))}>{skill}</button>)}</div></article></Reveal>)}
       </div>
-    </motion.div>
-  );
-};
-
-const SkillsSection = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.2 });
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.08 },
-    },
-  };
-
-  return (
-    <section id="skills" ref={ref} className="py-20 relative overflow-hidden bg-background">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-
-      <motion.div
-        className="section-container"
-        variants={containerVariants}
-        initial="hidden"
-        animate={inView ? 'visible' : 'hidden'}
-      >
-        {/* Section Header */}
-        <motion.div variants={skillVariants} className="mb-12">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="h-px w-8 bg-primary/60" />
-            <span className="text-xs font-mono uppercase tracking-[0.25em] text-primary">Skills</span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="text-foreground">Technical</span>{' '}
-            <span className="text-primary opacity-80">Arsenal</span>
-          </h2>
-          <p className="text-muted-foreground text-base max-w-2xl">
-            A curated toolkit spanning languages, frameworks, databases, AI engineering, and DevOps —
-            built from real production experience.
-          </p>
-        </motion.div>
-
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {skillCategories.map((category, index) => (
-            <SkillCard key={category.id} category={category} index={index} />
-          ))}
-
-          {/* Always Exploring tile */}
-          <motion.div
-            className="relative overflow-hidden rounded-2xl border border-dashed border-secondary/30 bg-card/20 p-6 transition-colors duration-300 hover:border-secondary/50"
-            variants={skillVariants}
-            whileHover={{ y: -3 }}
-          >
-            <div className="relative z-10">
-              <div className="flex items-center justify-between mb-5">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-lg bg-secondary/10 text-secondary">
-                    <Sparkles className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-base font-semibold text-white">Always Exploring</h3>
-                </div>
-                <span className="text-[11px] font-mono text-muted-foreground/70">next up</span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {exploringSkills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono rounded-md bg-background/40 border border-secondary/20 text-gray-300 hover:border-secondary/50 hover:text-secondary transition-colors duration-200 cursor-default select-none"
-                  >
-                    <span className="w-1 h-1 rounded-full bg-secondary/60" />
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </motion.div>
-    </section>
-  );
-};
-
-export default SkillsSection;
+      <Reveal className="mt-6"><div className="flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-secondary/25 bg-secondary/5 p-5"><Sparkles size={18} className="text-secondary" /><span className="text-sm text-muted-foreground">Always exploring</span>{exploringSkills.map((skill) => <span key={skill} className="text-sm text-secondary">{skill}</span>)}</div></Reveal>
+    </div>
+  </section>;
+}

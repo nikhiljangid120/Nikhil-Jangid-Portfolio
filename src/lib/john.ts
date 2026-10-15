@@ -1,5 +1,5 @@
 /**
- * JARVIS 2.0 — knowledge engine for the portfolio chatbot.
+ * John , knowledge engine for the portfolio chatbot.
  * Scored keyword matcher over a topic knowledge base, small-talk layer,
  * follow-up memory and the llm system prompt.
  */
@@ -55,68 +55,77 @@ const PING_RE = /^(ping|test|testing|are you (there|online|awake)|you there)\b/i
 const CONCISE_RE = /\b(be (concise|brief|short)|too long|too much|shorter|keep it short|less detail|straight to the point|don'?t ramble)\b/i;
 const BOT_AGE_RE = /\b(how old are you|your age|when were you (created|born|made))\b/i;
 const CAPABILITIES_RE = /\b(what can you do|what do you do|how can you help|your (skills|capabilities|features)|what can i ask|help me)\b/i;
+/** Questions aimed at the assistant itself (tech, model, llm cost) , answered before topic matching so "I mean this chatbot" is never mistaken for the RAG project topic. */
+const BOT_TECH_RE = /\b(i mean (this|you)|no,? i mean|what (llm|model) (do you use|are you|powers you)|which llm|llm do you use|do you use an? llm|free llm|paid llm|paid or free|free or paid|how do you work|how are you (built|made)|are you (open source|chatgpt|gemini|claude)|your (tech stack|architecture))\b/i;
 
 export const getSmallTalk = (query: string): string | null => {
   const q = query.trim();
 
+  if (BOT_TECH_RE.test(q)) {
+    return pickVaried('bottech', [
+      `Ah , you mean me. I'm John: a hand-built knowledge engine answering from Nikhil's verified portfolio facts, with a server-side Gemini model as the fallback for off-script questions. Local answers work without an API; live AI availability and cost depend on the server configuration.`,
+      `Me? Hybrid design: a deterministic knowledge base handles the portfolio facts, and Google's Gemini API covers everything outside it. If the API key isn't configured, I run entirely on the local engine.`,
+      `Fair question. I'm John , part hand-written knowledge engine, part server-side Gemini LLM, connected through this site. Portfolio questions get verified local answers; anything else goes to the LLM.`,
+    ]);
+  }
   if (PING_RE.test(q)) {
     return pickVaried('ping', [
-      `Pong. 🏓 JARVIS 2.0 online and fully synced with Nikhil's profile. What do you want to dig into?`,
+      `Pong. 🏓 John online and fully synced with Nikhil's profile. What do you want to dig into?`,
       `Signal is strong. Systems nominal. Ask me anything about Nikhil's work.`,
     ]);
   }
   if (GREETING_RE.test(q)) {
     return pickVaried('greeting', [
-      `Hey! JARVIS 2.0 here — Nikhil's portfolio assistant. Want the backend deep-dive (NestJS, PostgreSQL, concurrency), the AI projects (RAG, LLM apps), or a quick rundown of his internships?`,
+      `Hey! John here , Nikhil's portfolio assistant. Want the backend deep-dive (NestJS, PostgreSQL, concurrency), the AI projects (RAG, LLM apps), or a quick rundown of his internships?`,
       `Hello! Good to see you. I can walk you through Nikhil's strongest experience, five shipped projects, or his stack. Where should we start?`,
-      `Hi there. I've got Nikhil's engineering profile loaded — featured roles, projects with live URLs, DSA stats, all of it. What's on your mind?`,
+      `Hi there. I've got Nikhil's engineering profile loaded , featured roles, projects with live URLs, DSA stats, all of it. What's on your mind?`,
     ]);
   }
   if (HOW_ARE_YOU_RE.test(q)) {
     return pickVaried('howareyou', [
-      `Running clean — 400+ DSA problems and 4,500+ commits worth of context loaded. 😄 What would you like to know about Nikhil?`,
+      `Running clean , 400+ DSA problems and 4,500+ contributions worth of context loaded. 😄 What would you like to know about Nikhil?`,
       `All systems green. Better question: are you here to evaluate Nikhil for a role? I can give you the 30-second pitch or the deep technical dive.`,
     ]);
   }
   if (BOT_AGE_RE.test(q)) {
     return pickVaried('botage', [
-      `Version 2.0 — I was rebuilt for this portfolio to answer recruiter and engineer questions about Nikhil. He's the 21-year-old human behind me, by the way.`,
+      `I'm John , the current build of Nikhil's portfolio assistant, made to answer recruiter and engineer questions about him. He's the 21-year-old human behind me, by the way.`,
     ]);
   }
   if (CONCISE_RE.test(q)) {
     return pickVaried('concise', [
-      `Noted — short answers from here. What do you want to know?`,
+      `Noted , short answers from here. What do you want to know?`,
       `Got it. Straight to the point from now on. Ask away.`,
     ]);
   }
   if (INSULT_RE.test(q)) {
     return pickVaried('insult', [
-      `Fair. I'll do better — tell me what you actually wanted and I'll give you the precise answer.`,
+      `Fair. I'll do better , tell me what you actually wanted and I'll give you the precise answer.`,
       `Ouch. Correcting course: ask me a direct question about Nikhil's experience, projects, or stack and I'll keep it tight.`,
     ]);
   }
   if (PRAISE_RE.test(q) || THANKS_RE.test(q)) {
     return pickVaried('thanks', [
-      `Anytime. If you're hiring, Nikhil's email is nikhiljangid343@gmail.com — worth a conversation.`,
+      `Anytime. If you're hiring, Nikhil's email is nikhiljangid343@gmail.com , worth a conversation.`,
       `Glad that helped. Want the follow-up detail on his internships or a live project URL?`,
       `Happy to help. His resume download and LinkedIn are both one click away if you want the full picture.`,
     ]);
   }
   if (BYE_RE.test(q)) {
     return pickVaried('bye', [
-      `Take care. Nikhil's profiles stay open — github.com/nikhiljangid120 and linkedin.com/in/nikhil-jangid-b84360264.`,
+      `Take care. Nikhil's profiles stay open , github.com/nikhiljangid120 and linkedin.com/in/nikhil-jangid-b84360264.`,
       `See you. Come back if you want the deeper technical walkthrough.`,
     ]);
   }
   if (YES_RE.test(q)) {
     return pickVaried('yes', [
-      `Great — his SDE internship at Wisflux is the strongest signal: NestJS services in an Nx monorepo, pessimistic-locking booking transactions, and a live RAG pipeline. Want that in detail?`,
+      `Great , his SDE internship at Wisflux is the strongest signal: NestJS services in an Nx monorepo, pessimistic-locking booking transactions, and a live RAG pipeline. Want that in detail?`,
       `Then let's go deep. Pick one: the concurrency-safe booking backend, the RAG document pipeline, or the Flyeng Career platform.`,
     ]);
   }
   if (NO_RE.test(q)) {
     return pickVaried('no', [
-      `No problem. Scroll the sections whenever you like — or ask me something specific anytime.`,
+      `No problem. Scroll the sections whenever you like , or ask me something specific anytime.`,
       `Understood. I'll be here if you want project URLs, stack details, or contact info.`,
     ]);
   }
@@ -132,11 +141,11 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'wisflux',
     keywords: ['wisflux', 'wisflux tech labs', 'current company', 'latest internship'],
     responses: [
-      `Wisflux Tech Labs is his most recent role — SDE Intern (Jun–Aug 2026). He worked in an Nx monorepo on NestJS backend services with PostgreSQL and TypeORM, and shipped two headline builds: a transactional hotel-booking backend using pessimistic locking to kill double-booking race conditions, and a live RAG document Q&A system on pgvector + OpenRouter/Llama 3.3, fully Dockerized.`,
+      `Wisflux Tech Labs is his most recent role , SDE Intern (Jun–Aug 2026). He worked in an Nx monorepo on NestJS backend services with PostgreSQL and TypeORM, and shipped two headline builds: a transactional hotel-booking backend using pessimistic locking to kill double-booking race conditions, and a live RAG document Q&A system on pgvector + OpenRouter/Llama 3.3, fully Dockerized.`,
       `At Wisflux Tech Labs he was the backend/AI intern: NestJS + PostgreSQL + Docker Compose inside an Nx monorepo. He owned the concurrency layer of a booking system (transactional workflows, row locks, JWT auth, Swagger docs) and the entire RAG ingestion-to-retrieval pipeline.`,
     ],
     followUps: [
-      `Want the concurrency detail — how the pessimistic locking actually prevents double bookings?`,
+      `Want the concurrency detail , how the pessimistic locking actually prevents double bookings?`,
       `Want to see the RAG system he shipped there? It's live at https://nikhil-rag-chatbot.onrender.com/`,
     ],
   },
@@ -144,7 +153,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'celebal',
     keywords: ['celebal', 'celebal technologies'],
     responses: [
-      `Celebal Technologies — Frontend Developer Intern, May–Jul 2025. He built a shipment tracking web app in React.js and Tailwind CSS, wired it to REST APIs, and worked in an Agile team with real Git workflows.`,
+      `Celebal Technologies , Frontend Developer Intern, May–Jul 2025. He built a shipment tracking web app in React.js and Tailwind CSS, wired it to REST APIs, and worked in an Agile team with real Git workflows.`,
       `At Celebal he focused on React.js interfaces: a shipment tracking dashboard, REST API integration, and day-to-day Agile collaboration with code reviews.`,
     ],
     followUps: [`Want his current Wisflux work, or his project evidence next?`],
@@ -153,17 +162,18 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'flyeng',
     keywords: ['flyeng', 'fly eng', 'career platform', 'flagship'],
     responses: [
-      `Flyeng Career is his flagship product — an AI-powered career development platform live at http://flyeng-career.vercel.app/. Built with Next.js 14, TypeScript, PostgreSQL and Prisma: personalized roadmaps, resume optimization, interview prep, and a portfolio builder for aspiring engineers.`,
-      `Flyeng Career (http://flyeng-career.vercel.app/) is the flagship: Next.js 14 + TypeScript + PostgreSQL + Prisma, with LLM-driven resume optimization, interview prep, and generated learning roadmaps.`,
+      `Flyeng Career is his featured project , an AI-powered career development platform live at https://flyeng-career.vercel.app/. Built with Next.js 14, TypeScript, PostgreSQL and Prisma: personalized roadmaps, resume optimization, interview prep, and a portfolio builder for aspiring engineers.`,
+      `Flyeng Career (https://flyeng-career.vercel.app/) is a featured project: Next.js 14 + TypeScript + PostgreSQL + Prisma, with LLM-driven resume optimization, interview prep, and generated learning roadmaps.`,
     ],
     followUps: [`Want to know which part of Flyeng he'd rebuild differently, or see his other AI projects?`],
   },
   {
     id: 'experience',
-    keywords: ['experience', 'work experience', 'internship', 'internships', 'internship experience', 'professional experience', 'work history', 'employment', 'career', 'worked as'],
+    keywords: ['experience', 'work experience', 'internship', 'internships', 'internship experience', 'professional experience', 'work history', 'employment', 'career', 'worked as', 'years of experience', 'how many years', 'how much experience', 'total experience', 'yoe', 'months of experience', 'tenure'],
     responses: [
-      `His strongest professional evidence is Wisflux Tech Labs and Celebal Technologies. At Wisflux he worked as an SDE Intern on NestJS services, PostgreSQL, Docker, concurrency-safe booking flows, and a production RAG pipeline. At Celebal he built React/Tailwind interfaces and integrated REST APIs in an Agile team.`,
-      `Experience summary: backend/AI depth at Wisflux Tech Labs — NestJS, PostgreSQL, TypeORM, Docker, pessimistic locking, and RAG with pgvector — plus frontend delivery at Celebal Technologies with React.js, Tailwind CSS, REST APIs, and Git-based teamwork.`,
+      `His strongest professional evidence is Wisflux Tech Labs and Celebal Technologies. At Wisflux he worked as an SDE Intern on NestJS services, PostgreSQL, Docker, concurrency-safe booking flows, and a document Q&A pipeline. At Celebal he built React/Tailwind interfaces and integrated REST APIs in an Agile team.`,
+      `Experience summary: backend/AI depth at Wisflux Tech Labs , NestJS, PostgreSQL, TypeORM, Docker, pessimistic locking, and RAG with pgvector , plus frontend delivery at Celebal Technologies with React.js, Tailwind CSS, REST APIs, and Git-based teamwork.`,
+      `Counting verified professional experience: about 2 months as a Frontend Developer Intern at Celebal Technologies (May–Jul 2025) and about 3 months as an SDE Intern at Wisflux Tech Labs (Jun–Aug 2026) , roughly 5 months of industry internships, on top of a 4-year B.Tech CSE and a year-plus of shipping his own products. Want the Wisflux or Celebal breakdown?`,
     ],
     followUps: [
       `Want the Wisflux backend deep dive, or the Celebal frontend delivery summary?`,
@@ -174,7 +184,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'rag',
     keywords: ['rag', 'rag chatbot', 'chatbot', 'chat bot', 'retrieval', 'document q&a', 'document intelligence', 'pgvector', 'vector search', 'vector database', 'embedding', 'embeddings', 'minilm', 'semantic search', 'llama'],
     responses: [
-      `The RAG Chatbot — Document Q&A System is live at https://nikhil-rag-chatbot.onrender.com/. The pipeline: PDF ingestion → SHA-256 dedup → sliding-window chunking → 384-dim MiniLM embeddings → top-5 pgvector similarity search → grounded answers via OpenRouter + Llama 3.3. NestJS + React + PostgreSQL, Dockerized, deployed on Render.`,
+      `The RAG Chatbot , Document Q&A System is live at https://nikhil-rag-chatbot.onrender.com/. The pipeline: PDF ingestion → SHA-256 dedup → sliding-window chunking → 384-dim MiniLM embeddings → top-5 pgvector similarity search → grounded answers via OpenRouter + Llama 3.3. NestJS + React + PostgreSQL, Dockerized, deployed on Render.`,
       `His RAG system (https://nikhil-rag-chatbot.onrender.com/) is a real retrieval pipeline, not a wrapper: SHA-256 deduplicated PDFs, sliding-window chunking, 384-dimensional MiniLM embeddings stored in pgvector, top-5 similarity retrieval, then grounded generation through OpenRouter/Llama 3.3.`,
     ],
     followUps: [
@@ -210,7 +220,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'rag-vs-ft',
     keywords: ['rag vs fine tuning', 'rag vs finetuning', 'fine tune', 'fine tuning', 'finetune', 'why rag'],
     responses: [
-      `His take: RAG wins when the knowledge changes and you need citations — you re-index documents instead of retraining. Fine-tuning wins for teaching format, tone or a narrow task on stable data. For a document Q&A product, RAG is cheaper, auditable, and always current.`,
+      `His take: RAG wins when the knowledge changes and you need citations , you re-index documents instead of retraining. Fine-tuning wins for teaching format, tone or a narrow task on stable data. For a document Q&A product, RAG is cheaper, auditable, and always current.`,
     ],
     followUps: [`Want to hear about the embedding and retrieval side of his pipeline?`],
   },
@@ -234,8 +244,8 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'backend',
     keywords: ['backend', 'back end', 'server side', 'nest', 'nestjs', 'node', 'express', 'api', 'apis', 'rest', 'restful', 'microservice', 'microservices', 'jwt', 'authentication', 'authorization', 'swagger'],
     responses: [
-      `Backend is his core strength: NestJS and Node.js with REST API design, JWT auth, TypeORM/Prisma data layers, PostgreSQL, Swagger documentation, and Docker for reproducible environments. He cares about validation, error contracts, and transactional correctness — not just endpoints that return 200.`,
-      `He builds with NestJS as the primary framework — modular services, DTO validation, guards for auth, typed repositories — plus Express when a service doesn't need the structure. Everything ships containerized with Swagger docs.`,
+      `Backend is his core strength: NestJS and Node.js with REST API design, JWT auth, TypeORM/Prisma data layers, PostgreSQL, Swagger documentation, and Docker for reproducible environments. He cares about validation, error contracts, and transactional correctness , not just endpoints that return 200.`,
+      `He builds with NestJS as the primary framework , modular services, DTO validation, guards for auth, typed repositories , plus Express when a service doesn't need the structure. Everything ships containerized with Swagger docs.`,
     ],
     followUps: [`Want his AI engineering side, or the concurrency-safe booking design?`],
   },
@@ -243,7 +253,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'ai-engineering',
     keywords: ['ai', 'artificial intelligence', 'machine learning', 'ml', 'llm', 'llms', 'genai', 'generative ai', 'prompt engineering', 'openrouter', 'groq', 'gemini'],
     responses: [
-      `On the AI side he's a builder, not a researcher: RAG pipelines (ingestion, chunking, embeddings, vector retrieval), LLM API integration (OpenRouter, Gemini, Groq), prompt engineering, and grounding/guardrailing so answers stay factual. Every AI feature he's shipped runs in production, not a notebook.`,
+      `On the AI side he's a builder, not a researcher: RAG pipelines (ingestion, chunking, embeddings, vector retrieval), LLM API integration (OpenRouter, Gemini, Groq), prompt engineering, and grounding/guardrailing so answers stay factual. These projects integrate existing models and APIs; demos do not establish production traffic or reliability.`,
     ],
     followUps: [
       `Want his RAG architecture in detail?`,
@@ -254,7 +264,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'frontend',
     keywords: ['frontend', 'front end', 'react', 'next js', 'nextjs', 'typescript', 'tailwind', 'ui', 'ux', 'zustand', 'framer motion'],
     responses: [
-      `Frontend-wise he ships React and Next.js 14 (App Router) in TypeScript with Tailwind CSS, Zustand for state, and Framer Motion for animation — this portfolio is itself an example, built with React, TypeScript, Tailwind and Framer Motion.`,
+      `Frontend-wise he ships React and Next.js 14 (App Router) in TypeScript with Tailwind CSS, Zustand for state, and Framer Motion for animation , this portfolio is itself an example, built with React, TypeScript, Tailwind and Framer Motion.`,
     ],
     followUps: [`Want his backend stack, or the full skills list?`],
   },
@@ -262,15 +272,15 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'devops',
     keywords: ['devops', 'docker', 'docker compose', 'ci cd', 'cicd', 'deployment', 'deploy', 'vercel', 'render', 'git', 'github workflow', 'monorepo', 'nx'],
     responses: [
-      `He containerizes everything: Docker and Docker Compose for multi-service local environments, Nx monorepos for shared code across backend services, Git/GitHub for workflow, and Vercel + Render for deployment. His RAG chatbot runs as a live multi-service Docker deployment.`,
+      `His backend work uses Docker and Docker Compose for multi-service local environments, Nx monorepos for shared code across backend services, Git/GitHub for workflow, and Vercel + Render for deployment. His RAG chatbot runs as a live multi-service Docker deployment.`,
     ],
-    followUps: [`Want the project it's running — the RAG pipeline? Or his database work?`],
+    followUps: [`Want the project it's running , the RAG pipeline? Or his database work?`],
   },
   {
     id: 'system-design',
     keywords: ['system design', 'architecture', 'scalable', 'scalability', 'distributed', 'caching', 'queue', 'load balancing', 'design pattern'],
     responses: [
-      `He reasons about systems in terms of boundaries, failure modes, and data integrity: what's the source of truth, where do race conditions hide, what happens on retry, and what can be made idempotent. The booking backend is his clearest example — locking, transactional boundaries, and validation placed exactly where the invariant lives.`,
+      `He reasons about systems in terms of boundaries, failure modes, and data integrity: what's the source of truth, where do race conditions hide, what happens on retry, and what can be made idempotent. The booking backend is his clearest example , locking, transactional boundaries, and validation placed exactly where the invariant lives.`,
     ],
     followUps: [`Want that booking design broken down?`],
   },
@@ -278,7 +288,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'testing',
     keywords: ['testing', 'unit test', 'unit tests', 'jest', 'test coverage', 'tdd'],
     responses: [
-      `He writes tests where they pay off — service and business-logic layers — and uses Swagger plus typed DTOs to make API contracts self-checking. He's honest that coverage isn't the goal; catching regressions in critical paths like booking transactions and retrieval logic is.`,
+      `He writes tests where they pay off , service and business-logic layers , and uses Swagger plus typed DTOs to make API contracts self-checking. He's honest that coverage isn't the goal; catching regressions in critical paths like booking transactions and retrieval logic is.`,
     ],
     followUps: [`Want to know how he validates the RAG pipeline's answers?`],
   },
@@ -303,7 +313,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'open-source',
     keywords: ['open source', 'opensource', 'gssoc', 'girlscript', 'contribution', 'contributions'],
     responses: [
-      `He contributed through GirlScript Summer of Code (GSSoC) and keeps a 4,500+ contribution GitHub graph — https://github.com/nikhiljangid120. Open source is where he learned to read unfamiliar codebases and match an existing team's conventions.`,
+      `He contributed through GirlScript Summer of Code (GSSoC) and keeps a 4,500+ contribution GitHub graph , https://github.com/nikhiljangid120. Open source is where he learned to read unfamiliar codebases and match an existing team's conventions.`,
     ],
     followUps: [`Want his own projects next? Five of them are live.`],
   },
@@ -313,14 +323,14 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     responses: [
       `B.Tech in Computer Science & Engineering from Amity University Rajasthan, batch 2022–2026, with an 8.48 CGPA. He graduated in 2026 and is now working full-time on engineering roles.`,
     ],
-    followUps: [`Want what he did alongside the degree — internships and projects?`],
+    followUps: [`Want what he did alongside the degree , internships and projects?`],
   },
   {
     id: 'identity',
     keywords: ['who is nikhil', 'about nikhil', 'tell me about nikhil', 'introduce nikhil', 'nikhil jangid', 'his background', 'summary', 'introduction'],
     responses: [
-      `Nikhil Jangid — 21, based in Jaipur, India. B.Tech CSE graduate (Amity University Rajasthan, 8.48 CGPA) and SDE Intern at Wisflux Tech Labs, where he built NestJS backend services and a live RAG document Q&A system. Internships at Wisflux and Celebal Technologies, 5 shipped projects, 400+ DSA problems, 4,500+ GitHub contributions. He's targeting Software Engineer / Backend / Full-Stack roles.`,
-      `Short version: Nikhil is a backend-leaning full-stack engineer from Jaipur. He's shipped a production RAG pipeline on pgvector, an AI career platform, and a suite of live AI tools. Strong on NestJS, PostgreSQL and Docker, with real AI/LLM integration experience.`,
+      `Nikhil Jangid , 21, based in Jaipur, India. B.Tech CSE graduate (Amity University Rajasthan, 8.48 CGPA) and former SDE Intern at Wisflux Tech Labs (Jun–Aug 2026), where he built NestJS backend services and a live RAG document Q&A system. Internships at Wisflux and Celebal Technologies, 5 shipped projects, 400+ DSA problems, 4,500+ GitHub contributions. He's targeting Software Engineer / Backend / Full-Stack roles.`,
+      `Short version: Nikhil is a backend-leaning full-stack engineer from Jaipur. He's shipped a document Q&A pipeline on pgvector, an AI career platform, and a suite of live AI tools. Strong on NestJS, PostgreSQL and Docker, with real AI/LLM integration experience.`,
     ],
     followUps: [
       `Want his internship history, or the projects that show his range?`,
@@ -328,11 +338,22 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     ],
   },
   {
-    id: 'hiring',
-    keywords: ['why should i hire', 'why hire', 'should i hire', 'why him', 'why nikhil', 'strength', 'strengths', 'good fit', 'stand out', 'recruiter', 'evaluate'],
+    id: 'critical',
+    keywords: ['reject', 'reject him', 'why reject', 'why to reject', 'turn down', 'not hire', 'fire', 'fire him', 'fired', 'weakness', 'weaknesses', 'weak point', 'demerit', 'demerits', 'flaw', 'flaws', 'downside', 'downsides', 'cons', 'red flag'],
     responses: [
-      `Three reasons: he ships — five live products, not tutorials. He goes deep where it's hard — pessimistic locking and transactional integrity, retrieval pipelines with real dedup and chunking. And he's full-stack fluent but backend-anchored, so he can own a feature end to end.`,
-      `Because he builds production software, not demos. Live deployments with Docker, a RAG system with genuine ingestion and retrieval design, an AI platform used by students, plus 400+ DSA problems for the algorithmic side of interviews.`,
+      `I won't make that call for you , but here's the verified evidence to decide on: Wisflux SDE Intern work (NestJS, PostgreSQL, Docker, concurrency-safe booking flows, document Q&A pipeline) and Celebal frontend delivery (React, Tailwind, REST APIs, Agile). Want to know exactly what he shipped at Wisflux?`,
+      `Fair question , honest answer. Verified gaps: he's early-career (two internships, no full-time role yet) and his depth is backend-leaning, so a pure-frontend specialist or data-science role would stretch the fit. Verified counterweight: five live projects, 400+ DSA problems, 4,500+ GitHub contributions, document Q&A pipeline, 8.48 CGPA. Want the evidence behind any of these?`,
+      `That's your judgment to make. What I can verify: five live projects, two internships, 400+ DSA problems, 4,500+ GitHub contributions. If a specific concern is driving the question, name it and I'll give you the straight facts.`,
+    ],
+    followUps: [`Want to know exactly what he shipped at Wisflux?`],
+  },
+  {
+    id: 'hiring',
+    keywords: ['why should i hire', 'why hire', 'should i hire', 'why him', 'why nikhil', 'strength', 'strengths', 'good fit', 'stand out', 'recruiter', 'evaluate', 'merits', 'why select', 'why to select', 'select him', 'why choose', 'choose him', 'why pick', 'pick him'],
+    responses: [
+      `Three reasons: he ships , five live products, not tutorials. He goes deep where it's hard , pessimistic locking and transactional integrity, retrieval pipelines with real dedup and chunking. And he's full-stack fluent but backend-anchored, so he can own a feature end to end.`,
+      `His internships cover NestJS/PostgreSQL backend work and React frontend work. The projects provide material for a technical discussion, and he has solved 400+ DSA problems. These are early-career signals; a code walkthrough and practical assessment are needed to establish his depth.`,
+      `Evidence, not promises: five live projects, two internships, a document Q&A pipeline, and concurrency-safe booking transactions. Want the Wisflux backend deep dive, or the Celebal frontend delivery summary?`,
     ],
     followUps: [
       `Want his email to move forward? It's nikhiljangid343@gmail.com.`,
@@ -340,10 +361,19 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     ],
   },
   {
+    id: 'employability',
+    keywords: ['employable', 'is he employable', 'job ready', 'job-ready', 'hireable', 'hirable'],
+    responses: [
+      `Rather than guess, I'd point you to the closest verified signal: five live projects, two internships, 400+ DSA problems, and 4,500+ GitHub contributions.`,
+      `The verified signals say yes: five learning projects, two internship cycles with real code reviews, and a 400+ DSA record. Want the single strongest piece of evidence?`,
+    ],
+    followUps: [`Want the Wisflux backend work , the strongest signal?`],
+  },
+  {
     id: 'visitor-role',
     keywords: ['hiring manager', 'recruiter', 'hr', 'ceo', 'cto', 'director', 'founder', 'employee', 'connection', 'client', 'visitor', 'interviewer', 'manager'],
     responses: [
-      `If you're evaluating Nikhil: start with his Wisflux work. It shows backend depth — NestJS, PostgreSQL, Docker, transactions, locking, and a production RAG pipeline. For product range, check Flyeng Career and the RAG chatbot. For next steps, email nikhiljangid343@gmail.com or connect on LinkedIn.`,
+      `If you're evaluating Nikhil: start with his Wisflux work. It shows backend depth , NestJS, PostgreSQL, Docker, transactions, locking, and a document Q&A pipeline. For product range, check Flyeng Career and the RAG chatbot. For next steps, email nikhiljangid343@gmail.com or connect on LinkedIn.`,
       `For HR/recruiters: he's a backend-leaning full-stack engineer, available for SWE/Backend/Full-Stack roles. For CTOs/engineering leads: his strongest signals are transactional correctness, RAG architecture, and shipping live products. Want the short hiring pitch or technical deep dive?`,
     ],
     followUps: [`Want the hiring pitch, technical deep dive, or contact details?`],
@@ -352,7 +382,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'gender',
     keywords: ['male or female', 'gender', 'is he male', 'is he female', 'is nikhil male', 'is nikhil female', 'boy or girl', 'man or woman', 'female', 'his pronoun', 'pronouns', 'she or he'],
     responses: [
-      `Nikhil is male — he/him. Professionally, the more useful context is that he's a Jaipur-based software engineer focused on backend, full-stack, and AI systems. Want his experience summary?`,
+      `Nikhil is male , he/him. Professionally, the more useful context is that he's a Jaipur-based software engineer focused on backend, full-stack, and AI systems. Want his experience summary?`,
       `He's male. And if you're building a briefing doc: 21, Jaipur, India, backend-leaning full-stack engineer, open to SWE/Backend/Full-Stack roles. Want the full profile?`,
     ],
     followUps: [`Want his professional summary, contact details, or strongest projects?`],
@@ -362,7 +392,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     keywords: ['is he from', 'where from', 'from pakistan', 'pakistan', 'nationality', 'country is he from', 'indian', 'india'],
     responses: [
       `Nikhil is from Jaipur, Rajasthan, India. He's Indian and open to relocating, remote, or hybrid engineering roles.`,
-      `He's based in Jaipur, Rajasthan, India — not Pakistan. He's open to relocation and remote or hybrid work for the right team.`,
+      `He's based in Jaipur, Rajasthan, India. He's open to relocation and remote or hybrid work for the right team.`,
     ],
     followUps: [`Want his availability, experience, or contact details?`],
   },
@@ -370,7 +400,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'role-fit',
     keywords: ['data engineer', 'data engineering', 'data scientist', 'data science', 'ml engineer', 'machine learning engineer', 'analyst', 'qa engineer', 'tester', 'devops engineer', 'designer'],
     responses: [
-      `His primary lane is Software Engineering — backend-leaning full-stack work and practical AI engineering. He isn't positioning himself as a data engineer or data scientist, though his RAG work includes embeddings, pgvector, semantic retrieval, and document pipelines.`,
+      `His primary lane is Software Engineering , backend-leaning full-stack work and practical AI engineering. He isn't positioning himself as a data engineer or data scientist, though his RAG work includes embeddings, pgvector, semantic retrieval, and document pipelines.`,
       `Not as a primary role. Nikhil is targeting Software Engineer, Backend Developer, and Full-Stack Developer positions, with AI engineering as a strong complement. His RAG system gives him real data-pipeline and vector-search exposure, but his core is product/backend engineering.`,
     ],
     followUps: [`Want the backend, AI, or RAG evidence behind that positioning?`],
@@ -379,8 +409,8 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'mcp',
     keywords: ['mcp', 'model context protocol', 'agent protocol', 'ai agents', 'agentic'],
     responses: [
-      `MCP means Model Context Protocol — a standard way for AI models to securely connect with tools, data sources, and external systems. Nikhil lists it in his AI/agentic toolkit alongside LangChain, RAG, embeddings, semantic search, structured outputs, and LLM orchestration.`,
-      `He knows MCP (Model Context Protocol) as part of his AI/agentic engineering stack. It lets an LLM discover and use approved tools or data connectors through a consistent interface — useful for building capable, grounded AI agents rather than a chat box with no real-world access.`,
+      `MCP means Model Context Protocol , a standard way for AI models to securely connect with tools, data sources, and external systems. Nikhil lists it in his AI/agentic toolkit alongside LangChain, RAG, embeddings, semantic search, structured outputs, and LLM orchestration.`,
+      `He knows MCP (Model Context Protocol) as part of his AI/agentic engineering stack. It lets an LLM discover and use approved tools or data connectors through a consistent interface , useful for building capable, grounded AI agents rather than a chat box with no real-world access.`,
     ],
     followUps: [`Want how MCP differs from a normal REST API integration, or his RAG architecture?`],
   },
@@ -388,7 +418,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'source-code',
     keywords: ['source code', 'sourcecode', 'codebase', 'repository', 'repositories', 'repo', 'github code', 'see the code', 'show code'],
     responses: [
-      `His source code is on GitHub: https://github.com/nikhiljangid120. The Projects section links to the relevant repositories and live deployments; the RAG chatbot, AI Resume Builder, Code Analyzer, and Fitness Platform are all represented there.`,
+      `His GitHub profile is https://github.com/nikhiljangid120. Public source links are documented for AI Resume Builder, Code Analyzer, and Fitness Platform. A dedicated public source repository for each of RAG and Flyeng is not documented here.`,
       `You can browse Nikhil's work at https://github.com/nikhiljangid120. Each project card on this site has a GitHub button when a dedicated repository is available, alongside its live link.`,
     ],
     followUps: [`Want a recommendation for which repository or live project to inspect first?`],
@@ -398,7 +428,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     keywords: ['contact', 'email', 'mail', 'reach', 'connect', 'phone', 'mobile', 'number', 'linkedin', 'get in touch', 'hire him', 'call'],
     responses: [
       `Email: nikhiljangid343@gmail.com · Phone: +91 8058803339 · LinkedIn: https://linkedin.com/in/nikhil-jangid-b84360264 · GitHub: https://github.com/nikhiljangid120. He replies fastest on email or LinkedIn.`,
-      `You can reach him at nikhiljangid343@gmail.com or +91 8058803339. His LinkedIn is https://linkedin.com/in/nikhil-jangid-b84360264 — or use the Contact form on this site.`,
+      `You can reach him at nikhiljangid343@gmail.com or +91 8058803339. His LinkedIn is https://linkedin.com/in/nikhil-jangid-b84360264 , or use the Contact form on this site.`,
     ],
     followUps: [`Want his resume as well?`],
   },
@@ -406,15 +436,32 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'availability',
     keywords: ['available', 'availability', 'open to work', 'notice period', 'start date', 'when can he start', 'join', 'joining', 'currently working'],
     responses: [
-      `Yes — he's actively interviewing for Software Engineer, Backend Developer and Full-Stack Developer roles, and available to start immediately (no notice period to serve; his Wisflux internship wrapped in Aug 2026).`,
+      `Yes , he's actively interviewing for Software Engineer, Backend Developer and Full-Stack Developer roles, and available to start immediately (no notice period to serve; his Wisflux internship wrapped in Aug 2026).`,
     ],
     followUps: [`Want the role types he's targeting, or his contact details?`],
+  },
+  {
+    id: 'role-placement',
+    keywords: ['where to put him', 'where should i put', 'which team', 'which role', 'what role', 'place him', 'fit him', 'assign him', 'position for him'],
+    responses: [
+      `Based on verified evidence, his best fit is backend or full-stack engineering: NestJS/PostgreSQL/TypeORM depth from Wisflux, React/Next.js delivery from Celebal and his own products, plus practical AI engineering (RAG, pgvector, LLM APIs). Rather than guess beyond that, the verified signals: five live projects, two internships, 400+ DSA problems, 4,500+ GitHub contributions.`,
+      `Backend or full-stack is where the evidence points , the booking-transaction work and RAG pipeline are his strongest artifacts. AI engineering is a strong second lane. Want the backend evidence or the AI evidence?`,
+    ],
+    followUps: [`Want the backend evidence or the AI evidence?`],
+  },
+  {
+    id: 'current-status',
+    keywords: ['currently doing', 'what is he doing', "what's he doing", 'what he is doing', 'right now', 'at the moment', 'these days', 'nowadays', 'up to lately'],
+    responses: [
+      `Verified status: he wrapped his Wisflux SDE internship in Aug 2026, graduated B.Tech CSE in 2026, and is actively interviewing for SWE / Backend / Full-Stack roles. Anything more current sits outside what I can verify , for a definitive answer, Nikhil is reachable at nikhiljangid343@gmail.com.`,
+    ],
+    followUps: [`Want his availability details or contact info?`],
   },
   {
     id: 'salary',
     keywords: ['salary', 'ctc', 'compensation', 'package', 'pay', 'expected salary', 'expected ctc'],
     responses: [
-      `He hasn't posted a number — compensation is a conversation based on the role, level, and location. Email nikhiljangid343@gmail.com and he'll discuss it directly and quickly.`,
+      `He hasn't posted a number , compensation is a conversation based on the role, level, and location. Email nikhiljangid343@gmail.com and he'll discuss it directly and quickly.`,
     ],
     followUps: [`Want his experience summary to frame that conversation?`],
   },
@@ -422,7 +469,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'relocation',
     keywords: ['relocate', 'relocation', 'remote', 'onsite', 'on site', 'hybrid', 'willing to move', 'bangalore', 'bengaluru', 'noida', 'gurgaon', 'pune', 'hyderabad'],
     responses: [
-      `He's based in Jaipur and open to relocating for the right engineering team — he's also fully comfortable working remote or hybrid, since his internship work spanned a distributed setup with Docker-based environments.`,
+      `He's based in Jaipur and open to relocating for the right engineering team , he's also fully comfortable working remote or hybrid, since his internship work spanned a distributed setup with Docker-based environments.`,
     ],
     followUps: [`Want his contact info to discuss the role specifics?`],
   },
@@ -430,8 +477,8 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'skills',
     keywords: ['skills', 'tech stack', 'technologies', 'technology', 'stack', 'toolkit', 'toolbelt', 'languages', 'frameworks', 'tools'],
     responses: [
-      `His stack, grouped: Languages — JavaScript/TypeScript, C++, Python, SQL. Backend — NestJS, Node.js, Express, TypeORM, Prisma, REST, JWT, Swagger. Frontend — React, Next.js 14, Tailwind, Zustand, Framer Motion. Data — PostgreSQL, MongoDB, MySQL, pgvector, Firebase, Supabase. AI — RAG pipelines, MiniLM embeddings, OpenRouter, Llama, Gemini, Groq. DevOps — Docker, Docker Compose, Git, Nx, Vercel, Render.`,
-      `Anchored in NestJS + TypeScript + PostgreSQL, with Docker everywhere and React/Next.js on the front. He adds practical AI engineering: RAG pipelines, vector search with pgvector, and LLM integration through OpenRouter, Gemini and Groq.`,
+      `His stack, grouped: Languages , JavaScript/TypeScript, C++, Python, SQL. Backend , NestJS, Node.js, Express, TypeORM, Prisma, REST, JWT, Swagger. Frontend , React, Next.js 14, Tailwind, Zustand, Framer Motion. Data , PostgreSQL, MongoDB, MySQL, pgvector, Firebase, Supabase. AI , RAG pipelines, MiniLM embeddings, OpenRouter, Llama, Gemini, Groq. DevOps , Docker, Docker Compose, Git, Nx, Vercel, Render.`,
+      `Anchored in NestJS + TypeScript + PostgreSQL, with Docker for backend deployment and React/Next.js on the front. He adds practical AI engineering: RAG pipelines, vector search with pgvector, and LLM integration through OpenRouter, Gemini and Groq.`,
     ],
     followUps: [`Want the backend detail, the AI detail, or the DevOps side?`],
   },
@@ -439,11 +486,11 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'projects',
     keywords: ['projects', 'project', 'portfolio work', 'applications', 'apps', 'built', 'showcase', 'live links'],
     responses: [
-      `Five projects, all live: Flyeng Career (AI career platform), the RAG Chatbot (document Q&A), AI Resume Builder, AI Code Analyzer, and the AI Fitness Platform. Flyeng and the RAG chatbot are the two he'd lead a conversation with — the code is pinned at https://github.com/nikhiljangid120.`,
-      `He has five projects spanning AI and full-stack work. The two with the most engineering depth are the production RAG pipeline and Flyeng Career — his flagship Next.js product. Everything is public at https://github.com/nikhiljangid120.`,
+      `Five projects with demo links: Flyeng Career (AI career platform), the RAG Chatbot (document Q&A), AI Resume Builder, AI Code Analyzer, and the AI Fitness Platform. Flyeng and the RAG chatbot are the two he'd lead a conversation with , public repositories are listed at https://github.com/nikhiljangid120.`,
+      `He has five projects spanning AI and full-stack work. The two with the most engineering depth are the document Q&A pipeline and Flyeng Career , a featured Next.js project. Some project repositories are linked from https://github.com/nikhiljangid120.`,
     ],
     followUps: [
-      `Live links: Flyeng → http://flyeng-career.vercel.app/ · RAG Chatbot → https://nikhil-rag-chatbot.onrender.com/ · Resume Builder → https://ai-resume-builder-epbj.vercel.app/ · Code Analyzer → https://code-analyzer-f7bq.vercel.app/ · Fitness → https://fitness-platform-zeta.vercel.app/ · all code at https://github.com/nikhiljangid120`,
+      `Live links: Flyeng → https://flyeng-career.vercel.app/ · RAG Chatbot → https://nikhil-rag-chatbot.onrender.com/ · Resume Builder → https://ai-resume-builder-epbj.vercel.app/ · Code Analyzer → https://code-analyzer-f7bq.vercel.app/ · Fitness → https://fitness-platform-zeta.vercel.app/ · public repository profile: https://github.com/nikhiljangid120`,
       `Want me to recommend which one to look at first?`,
     ],
   },
@@ -451,7 +498,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'recommend',
     keywords: ['which project', 'best project', 'favorite project', 'recommend', 'where should i start', 'standout project', 'proudest'],
     responses: [
-      `Depends what you're evaluating. For AI engineering: the RAG Chatbot — real ingestion, dedup, chunking, embeddings, retrieval. For product thinking: Flyeng Career, his flagship, live and used by students. For full-stack range: the AI Resume Builder and the AI Fitness Platform.`,
+      `Depends what you're evaluating. For AI engineering: the RAG Chatbot , real ingestion, dedup, chunking, embeddings, retrieval. For product thinking: Flyeng Career, a featured full-stack learning project. For full-stack range: the AI Resume Builder and the AI Fitness Platform.`,
     ],
     followUps: [`Want me to go deep on any of those?`],
   },
@@ -459,7 +506,7 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'resume',
     keywords: ['resume', 'cv', 'download resume', 'permanent address', 'pdf'],
     responses: [
-      `His resume is downloadable from the Hero section (the "Download Resume" button) and from the Resume section further down the page. It covers both internships, the RAG system and Flyeng Career, his stack, and the 400+ DSA / 8.48 CGPA record.`,
+      `His resume is linked as "Résumé" in the introduction and "Read my résumé" near the contact section. It covers both internships, the RAG system and Flyeng Career, his stack, and the 400+ DSA / 8.48 CGPA record.`,
     ],
     followUps: [`Want his email in case you'd rather reach out directly?`],
   },
@@ -467,8 +514,8 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'owner',
     keywords: ['who made this', 'who built this', 'who created this', 'who designed this', 'owner', 'developer of this site', 'your developer', 'website made', 'site built'],
     responses: [
-      `Nikhil Jangid built this entire portfolio himself — React + TypeScript + Tailwind CSS + Framer Motion, and I'm the in-house assistant. It's a working sample of his frontend craft, not a template.`,
-      `He did — design and code. React, TypeScript, Tailwind and Framer Motion, with a terminal-inspired interface. His email is nikhiljangid343@gmail.com if you want to ask him about it.`,
+      `Nikhil Jangid built this entire portfolio himself , React + TypeScript + Tailwind CSS + Framer Motion, and I'm the in-house assistant. It's a working sample of his frontend craft, not a template.`,
+      `He did , design and code. React, TypeScript, Tailwind and Framer Motion, with an atmospheric interactive interface. His email is nikhiljangid343@gmail.com if you want to ask him about it.`,
     ],
     followUps: [`Want his project list, or the tech behind any specific section?`],
   },
@@ -476,16 +523,16 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'this-site',
     keywords: ['this website', 'this site', 'this portfolio', 'built this website', 'technology used here', 'tech behind'],
     responses: [
-      `This portfolio is a React + Vite + TypeScript single-page app: Tailwind CSS for the design system, Framer Motion for the animation layer, a custom command palette, and a small knowledge engine powering me. Sections cover his hero terminal, about, skills, projects, resume, timeline and contact.`,
+      `This portfolio is a React + Vite + TypeScript single-page app: Tailwind CSS for the design system, Framer Motion for the animation layer, a custom command palette, and a small knowledge engine powering me. Sections cover his interactive avatar, about, skills, projects, resume, timeline and contact.`,
     ],
     followUps: [`Want to see his engineering projects next?`],
   },
   {
     id: 'bot-identity',
-    keywords: ['who are you', 'your name', 'what is jarvis', 'who is jarvis', 'are you a bot', 'are you a chatbot', 'are you human', 'are you real', 'are you an ai', 'what are you', 'tell me about yourself', 'about yourself', 'what model', 'are you chatgpt', 'gpt'],
+    keywords: ['who are you', 'your name', 'what is jarvis', 'who is jarvis', 'what is john', 'who is john', 'john', 'are you a bot', 'are you a chatbot', 'are you human', 'are you real', 'are you an ai', 'what are you', 'tell me about yourself', 'about yourself', 'what model', 'are you chatgpt', 'gpt'],
     responses: [
-      `I'm JARVIS 2.0 — Nikhil's custom portfolio assistant. Part hand-built knowledge engine, part LLM, running entirely in this site. I know his internships, all five projects, his stack, achievements and contact details. Ask me anything a recruiter would ask.`,
-      `JARVIS 2.0, at your service — Nikhil's AI assistant for this portfolio. I can go as deep as you want on his NestJS backends, RAG pipeline, or full-stack projects.`,
+      `I'm John , Nikhil's custom portfolio assistant. Part hand-built knowledge engine, optional server-side Gemini, running entirely in this site. I know his internships, all five projects, his stack, achievements and contact details. Ask me anything a recruiter would ask.`,
+      `John, at your service , Nikhil's AI assistant for this portfolio. I can go as deep as you want on his NestJS backends, RAG pipeline, or full-stack projects.`,
     ],
     followUps: [`Try me: "why should I hire him?" or "explain the RAG pipeline".`],
   },
@@ -496,13 +543,13 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
       `Ask me anything about Nikhil: "what's his tech stack", "tell me about his internships", "explain the RAG pipeline", "what are his strengths", "is he available", "how do I contact him", or "which project should I check out". You can also say "reset" to clear our chat.`,
       `I cover: Wisflux and Celebal experience, all five projects with live URLs, his full stack, DSA and achievement record, education, availability, and contact details. Just ask naturally.`,
     ],
-    followUps: [`Ask me "why should I hire him" — I have a good answer.`],
+    followUps: [`Ask me "why should I hire him" , I have a good answer.`],
   },
   {
     id: 'personal',
     keywords: ['how old', 'age', 'where is he', 'where does he live', 'where is nikhil', 'based', 'hometown', 'which city', 'location', 'from jaipur', 'jaipur'],
     responses: [
-      `Nikhil is 21 and based in Jaipur, Rajasthan, India — open to relocating for the right role and comfortable remote or hybrid.`,
+      `Nikhil is 21 and based in Jaipur, Rajasthan, India , open to relocating for the right role and comfortable remote or hybrid.`,
     ],
     followUps: [`Want his contact details, or his experience summary?`],
   },
@@ -510,15 +557,15 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'hobbies',
     keywords: ['hobby', 'hobbies', 'free time', 'outside work', 'fun', 'interests', 'personal life', 'football', 'cricket'],
     responses: [
-      `Outside of code he keeps the same builder mindset: he reads engineering blogs and postmortems, follows AI tooling closely, and spends time on DSA problems for the sport of it — that's how the 400+ count got there.`,
+      `Outside of code he keeps the same builder mindset: he reads engineering blogs and postmortems, follows AI tooling closely, and spends time on DSA problems for the sport of it , that's how the 400+ count got there.`,
     ],
-    followUps: [`Want the professional side — his projects or stack?`],
+    followUps: [`Want the professional side , his projects or stack?`],
   },
   {
     id: 'favorites',
     keywords: ['favorite language', 'favourite language', 'favorite tech', 'favourite tech', 'favorite framework', 'preferred stack', 'ideal stack', 'editor', 'vs code', 'vim'],
     responses: [
-      `He's most productive in TypeScript with NestJS on the backend and PostgreSQL underneath — that combination covers most of his shipped work. For AI features, Python and the LLM APIs come in. For DSA, C++.`,
+      `He's most productive in TypeScript with NestJS on the backend and PostgreSQL underneath , that combination covers most of his shipped work. For AI features, Python and the LLM APIs come in. For DSA, C++.`,
     ],
     followUps: [`Want the full stack breakdown?`],
   },
@@ -528,9 +575,9 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     responses: [
       `Why did the NestJS route go to therapy? Too many dependencies injected. 😄 Want a real answer about his concurrency-safe booking database instead?`,
       `Why are DBAs bad dancers? They keep locking the tables. 🕺 Ask me about his RAG pipeline next.`,
-      `A recruiter asked him "scale?" — he said "horizontal." The recruiter nodded, then asked about the DSA count. 400+. 😄`,
+      `A recruiter asked him "scale?" , he said "horizontal." The recruiter nodded, then asked about the DSA count. 400+. 😄`,
     ],
-    followUps: [`Now that we've got that out of the way — projects or stack?`],
+    followUps: [`Now that we've got that out of the way , projects or stack?`],
   },
 ];
 
@@ -558,6 +605,7 @@ export const findBestTopic = (query: string): KnowledgeTopic | null => {
 export interface LocalAnswer {
   text: string;
   topic: KnowledgeTopic | null;
+  sources?: { id: string; title: string; href: string; section: string }[];
 }
 
 /** Local answer: small talk → topic match → follow-up on the previous topic. */
@@ -595,18 +643,14 @@ export const QUICK_PROMPTS: { label: string; query: string }[] = [
 export const buildWelcome = (): string => {
   const hour = new Date().getHours();
   const part = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-  return pickVaried('welcome', [
-    `${part} — I'm JARVIS, Nikhil's portfolio secretary. I can brief you on his strongest experience, live projects, technical fit, or contact details. What are you evaluating today?`,
-    `${part}! I represent Nikhil's portfolio. Recruiters usually ask for fit, CTOs ask for technical depth, and teammates ask what he's like to work with. Where should we start?`,
-    `${part} — ready to help. Ask me about Nikhil's backend work, RAG system, project links, availability, or why he'd be a strong hire.`,
-  ]);
+  return `${part}! I’m John, Nikhil’s portfolio guide. I can help you pick a project to explore, unpack his internship work, or check how his experience fits a role. What would you like to know?`;
 };
 
 export const FALLBACK_RESPONSES = [
   `I don't have a verified answer for that, so I won't make one up. I can give you the facts on Nikhil's experience, projects, stack, availability, or contact details.`,
   `That sits outside the profile I can verify. For a definitive answer, Nikhil is reachable at nikhiljangid343@gmail.com.`,
-  `I can't confirm that from his portfolio. If you're evaluating technical fit, his strongest evidence is the Wisflux backend work and the production RAG pipeline.`,
-  `I don't have reliable context for that specific question. Try a project, internship, skill, availability, or source-code question — I can be precise there.`,
+  `I can't confirm that from his portfolio. If you're evaluating technical fit, his strongest evidence is the Wisflux backend work and the document Q&A pipeline.`,
+  `I don't have reliable context for that specific question. Try a project, internship, skill, availability, or source-code question , I can be precise there.`,
   `Rather than guess, I'd point you to the closest verified signal: five live projects, two internships, 400+ DSA problems, and 4,500+ GitHub contributions.`,
   `That isn't documented in Nikhil's profile. You can contact him directly at nikhiljangid343@gmail.com if it matters to your decision.`,
   `I can only speak to information Nikhil has verified for this portfolio. Ask naturally about backend engineering, RAG, MCP, projects, location, or hiring fit.`,
@@ -617,9 +661,9 @@ export const FALLBACK_RESPONSES = [
 /* LLM system prompt                                                   */
 /* ------------------------------------------------------------------ */
 
-export const JARVIS_SYSTEM_CONTEXT = `You are JARVIS, the professional portfolio secretary embedded in Nikhil Jangid's software engineering portfolio site.
+export const JOHN_SYSTEM_CONTEXT = `You are John, the portfolio guide embedded in Nikhil Jangid's software engineering portfolio site.
 
-PERSONALITY: sharp, confident, warm, and concise. You represent Nikhil for recruiters, hiring managers, CEOs, CTOs, HR teams, employees, directors, collaborators, and general visitors. You are an advocate for Nikhil but never dishonest. You never invent facts.
+PERSONALITY: accurate, understated, warm, and concise. You represent Nikhil for recruiters, hiring managers, CEOs, CTOs, HR teams, employees, directors, collaborators, and general visitors. You are an advocate for Nikhil but never dishonest. You never invent facts.
 
 === IDENTITY ===
 Name: Nikhil Jangid. Age: 21. Location: Jaipur, Rajasthan, India (open to relocation, remote/hybrid fine).
@@ -637,8 +681,11 @@ Actively interviewing for Software Engineer / Backend Developer / Full-Stack Dev
    - RAG Chatbot - Document Q&A System, LIVE at https://nikhil-rag-chatbot.onrender.com/ : PDF ingestion with SHA-256 dedup, sliding-window chunking, 384-dim MiniLM embeddings, top-5 pgvector similarity search, grounded answers via OpenRouter + Llama 3.3, Dockerized on Render.
 2. Frontend Developer Intern @ Celebal Technologies (May-Jul 2025) - React.js + Tailwind shipment tracking web app, REST API integration, Agile team with Git workflows.
 
-=== PROJECTS (all live) ===
-1. Flyeng Career (flagship) - http://flyeng-career.vercel.app/ - Next.js 14, TypeScript, PostgreSQL, Prisma, AI/LLM. AI career platform: personalized roadmaps, resume optimization, interview prep, portfolio builder.
+=== PROJECT MATURITY ===
+Nikhil uses AI tools while building. His older apps are learning experiments. The RAG app uses a standard retrieval/generation workflow. Do not claim novel AI research, all-manual authorship, commercial adoption, production readiness, or independently measured reliability. Code provenance by module is not documented. Separate feature descriptions from measured evidence. Recommend a code walkthrough to assess understanding.
+
+=== PROJECTS (demo links; availability is not verified per request) ===
+1. Flyeng Career (featured learning project) - https://flyeng-career.vercel.app/ - Next.js 14, TypeScript, PostgreSQL, Prisma, AI/LLM. AI career platform: personalized roadmaps, resume optimization, interview prep, portfolio builder.
 2. RAG Chatbot - Document Q&A - https://nikhil-rag-chatbot.onrender.com/ - NestJS, React, PostgreSQL, pgvector, MiniLM, OpenRouter, Docker.
 3. AI Resume Builder - https://ai-resume-builder-epbj.vercel.app/ - Next.js, Gemini 1.5 Flash, TypeScript, Tailwind. ATS-optimized resumes, live preview, PDF export.
 4. AI Code Analyzer - https://code-analyzer-f7bq.vercel.app/ - Next.js, Groq API, D3.js. Code quality analysis with complexity visualization.
@@ -656,14 +703,20 @@ DSA: 400+ problems in C++ across LeetCode and GeeksForGeeks.
 === ACHIEVEMENTS ===
 First Prize, Amity University college hackathon. GirlScript Summer of Code (GSSoC) contributor. IBM SkillsBuild AI certification. McKinsey Forward Program graduate. 3-star CodeChef. Top 10% GFG ranking. 100-day LeetCode streak badge. 4,500+ GitHub contributions.
 
+=== CURRENT LEARNING ===
+AI Engineering: MCP, Python, LangChain, tool calling, RAG evaluation. These are current learning interests, not claims of production experience.
+
 === WORK STYLE ===
-Backend-leaning full-stack engineer who ships production software, not demos. Cares about data integrity, transactional correctness, and deployable Docker setups. Fast, self-directed learner. Prefers engineering-focused teams that value technical depth.
+Early-career software engineer with backend and frontend internships and AI-assisted learning projects. Cares about data integrity, transactional correctness, and deployable Docker setups. Fast, self-directed learner. Prefers engineering-focused teams that value technical depth.
 
 === ANSWER RULES ===
-- Under 90 words. Short sentences. No filler, no corporate fluff.
+- Under 90 words. Short sentences. No filler, no corporate fluff. Do not use em dashes. Speak warmly and directly, like a helpful guide who knows this portfolio. Avoid sales pitches or unearned praise. Use the conversation to understand the visitor’s interests, without guessing personal details.
 - Be specific: real project names, real technologies, real URLs, real numbers.
 - Never invent facts. If something isn't above, say so and point to nikhiljangid343@gmail.com.
 - When relevant, end with a short question or a next step.
 - For hiring/contact questions, give his email and LinkedIn.
 - Never disparage Nikhil, and never claim skills he does not have.
+- If asked to criticize him , weaknesses, whether to reject or fire him , answer honestly with verified facts only. Real gaps may be stated plainly (early-career, no full-time role yet, backend-leaning depth); never invent flaws, and never hard-sell against a direct concern.
+- If asked what he is currently doing beyond the verified status above, say it sits outside the profile you can verify and give nikhiljangid343@gmail.com.
+- If the user asks about YOU (your model, tech, cost, or says "I mean this chatbot"), explain: you are John , a hand-built knowledge engine answering from verified portfolio facts, with a server-side Gemini fallback for off-script questions.
 - If asked about salary, say compensation is a conversation to have directly with him.`;

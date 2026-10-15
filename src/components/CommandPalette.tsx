@@ -18,7 +18,7 @@ import {
     Search,
     Laptop
 } from 'lucide-react';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 
 const CommandPalette = () => {
     const [open, setOpen] = useState(false);
@@ -32,8 +32,10 @@ const CommandPalette = () => {
             }
         };
 
+        const show = () => setOpen(true);
+        window.addEventListener('portfolio-search-open', show);
         document.addEventListener('keydown', down);
-        return () => document.removeEventListener('keydown', down);
+        return () => { document.removeEventListener('keydown', down); window.removeEventListener('portfolio-search-open', show); };
     }, []);
 
     const runCommand = (command: () => void) => {
@@ -44,27 +46,16 @@ const CommandPalette = () => {
     const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
         if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
+            element.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         }
     };
 
     return (
         <>
-            {/* Search Trigger Hint - Floating Button or just a hint */}
-            <div
-                onClick={() => setOpen(true)}
-                className="fixed bottom-5 left-5 z-40 hidden md:flex items-center gap-2 px-3 py-1.5 rounded-md bg-muted/80 backdrop-blur border border-border text-xs text-muted-foreground cursor-pointer hover:bg-muted transition-colors font-mono"
-            >
-                <Search size={12} />
-                <span>Search</span>
-                <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
-                    <span className="text-xs">⌘</span>K
-                </kbd>
-            </div>
 
             <Dialog open={open} onOpenChange={setOpen}>
                 <DialogContent className="overflow-hidden p-0 shadow-2xl bg-background border border-border max-w-2xl translate-y-[-50%] top-[30%]">
-                    <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
+                    <DialogTitle className="sr-only">Search portfolio</DialogTitle><DialogDescription className="sr-only">Find a section, project, or contact link.</DialogDescription><Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
                         <div className="flex items-center border-b border-border px-3">
                             <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
                             <Command.Input

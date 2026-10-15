@@ -1,20 +1,20 @@
-# 💻 Nikhil Jangid — Developer Console v2.0
-> **Software Engineer | Backend Developer | Full-Stack Developer | AI Systems Engineer**
+# Nikhil Jangid | Portfolio
+> Software engineering, backend and full-stack projects, and a current focus on learning AI Engineering.
 
-Welcome to my portfolio! This is a premium, command-line/terminal-themed interactive developer dashboard built to showcase my backend systems architecture, full-stack applications, and AI integrations.
+An editorial portfolio with warm light and dark themes, an interactive portrait, real project interface previews, expandable build notes, and John, a portfolio assistant grounded in documented experience.
 
-Live Site: [http://flyeng-career.vercel.app/](http://flyeng-career.vercel.app/)
+Local preview: [http://localhost:8080/](http://localhost:8080/).
 
 ---
 
 ## ⚡ Key Features
-- **Terminal Console Theme**: A fully custom command-line interface aesthetic — complete with a macOS-style terminal window hero, grid backdrops, and scanline/glow details.
-- **JARVIS 2.0 AI Assistant**: A context-aware chatbot helper integrated with Google's Gemini API to query project facts, stats, work history, or respond to custom prompts with smart offline fallbacks.
-- **Project Filtering**: Filter the deployed-solutions grid by category (AI, Backend, Full-Stack) and status (Live / In Progress) with an animated, terminal-style filter bar.
+- **Editorial design**: Responsive layouts, serif headings, a persisted theme preference, and a compact footer.
+- **John AI Assistant**: A context-aware chatbot helper integrated with Google's Gemini API to query project facts, stats, work history, or respond to custom prompts with smart offline fallbacks.
+- **Featured work**: Real screenshots of Document Q&A and Flyeng Career, with demo links and native expandable build notes.
 - **Interactive Command Palette**: Open with `Ctrl + K` or `Cmd + K` to search and jump to sections instantly.
-- **Core Pillars Grid**: Floating animation cards showcasing backend concurrency solutions, RAG pipelines, monorepo architectures, and system security.
-- **Categorized Arsenal**: Custom filterable skills panel covering Languages, Front-end, Back-end, Databases, AI Engineering, and DevOps.
-- **Detailed Deployed Solutions**: Highlighted flagship project (Flyeng Career) and production builds featuring expandable problem, solution, and system architecture deep-dives — including the live [RAG Chatbot — Document Q&A System](https://nikhil-rag-chatbot.onrender.com/).
+- **Interactive portrait**: Cursor tilt and a reversible personal card, with keyboard, touch, and reduced-motion support.
+- **Toolkit and learning**: Backend, interface, AI and development tools, plus current learning in MCP, Python, LangChain, tool calling and RAG evaluation.
+- **Honest project scope**: Learning projects with implementation details and next steps, without invented adoption or production-scale claims.
 
 ---
 
@@ -22,7 +22,7 @@ Live Site: [http://flyeng-career.vercel.app/](http://flyeng-career.vercel.app/)
 
 - **Core**: React.js, Vite, TypeScript
 - **Styling & UI**: Tailwind CSS, Framer Motion (for smooth micro-animations and entrance transitions), lucide-react
-- **AI Integrations**: Gemini API (Flash 1.5), pgvector, OpenRouter API
+- **Assistant**: Local knowledge responses and an optional server-side Gemini integration; model configured through the environment.
 - **State & Layout**: shadcn/ui components, custom hooks
 
 ---
@@ -47,9 +47,9 @@ npm install
 ```
 
 ### 4. Set Up Environment (Optional)
-JARVIS 2.0's AI replies require a Gemini API key. Create a `.env` file in the project root (or set the variable in your Vercel dashboard):
+John's AI replies require a Gemini API key. Create a `.env` file in the project root (or set the variable in your Vercel dashboard):
 ```bash
-VITE_GEMINI_API_KEY=your-gemini-api-key-here
+GEMINI_API_KEY=your-gemini-api-key-here
 ```
 Without a key, the chatbot automatically falls back to built-in local responses.
 
@@ -68,3 +68,21 @@ To bundle the application for production:
 npm run build
 ```
 The built assets will be generated in the `dist` directory.
+
+## Portfolio assistant
+
+John answers documented portfolio questions locally, remembers the last topic, handles multi-part questions, and provides suggested follow-ups and clickable links. Complex or unfamiliar questions can use the same-origin `/api/chat` endpoint.
+
+For live AI, copy `.env.example` to `.env.local` and configure **GEMINI_API_KEY** on the server. **GEMINI_MODEL** selects the model. Restart Vite after changing environment settings. On Vercel, configure the same server environment variables; `api/chat.ts` is the serverless endpoint. Other static hosts need a compatible server for this route; local portfolio answers continue to work without one. Never use `VITE_GEMINI_API_KEY`: Vite embeds variables with that prefix in client bundles.
+
+The endpoint bounds inputs and conversation history, uses a request timeout, and applies a per-instance request limit. A shared rate limiter should be used if deploying across many server instances. No live provider calls are needed for the automated tests.
+
+## Editorial portfolio
+
+The active page is src/components/EditorialPortfolio.tsx, with scoped styles in editorial-portfolio.css. A warm light palette, optional persisted dark theme, serif headings and compact numbered sections replace the earlier full-screen presentation. The portrait is intentionally small. No 3D scene or animation runtime is loaded by the homepage.
+
+RAG Document Q&A and Flyeng are featured as learning projects, with native expandable case notes. Older AI API apps are grouped under Earlier experiments. Project scope and unpublished evaluation/scale evidence are stated without claims of production readiness. John includes the same AI-assisted authorship context and does not invent a code provenance breakdown.
+
+Experience details, project notes, keyboard navigation, the resume PDF, email copy feedback and the assistant work across desktop and mobile. Theme persistence gracefully handles unavailable local storage. The assistant requires the same server API configuration documented above for live synthesis.
+
+Reference reviewed: https://nikhilwho.in/ — its compact introduction, clear experience and project hierarchy inspired the direction. This implementation uses an original layout, copy, typography and visual treatment.
