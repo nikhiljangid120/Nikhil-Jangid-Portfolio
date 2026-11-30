@@ -1,5 +1,5 @@
 /**
- * John , knowledge engine for the portfolio chatbot.
+ * Nikhil's AI portfolio guide, knowledge engine for the portfolio chatbot.
  * Scored keyword matcher over a topic knowledge base, small-talk layer,
  * follow-up memory and the llm system prompt.
  */
@@ -63,20 +63,20 @@ export const getSmallTalk = (query: string): string | null => {
 
   if (BOT_TECH_RE.test(q)) {
     return pickVaried('bottech', [
-      `Ah , you mean me. I'm John: a hand-built knowledge engine answering from Nikhil's verified portfolio facts, with a server-side Gemini model as the fallback for off-script questions. Local answers work without an API; live AI availability and cost depend on the server configuration.`,
+      `Ah , you mean me. I'm Nikhil's AI portfolio guide: a hand-built knowledge engine answering from Nikhil's verified portfolio facts, with a server-side Gemini model as the fallback for off-script questions. Local answers work without an API; live AI availability and cost depend on the server configuration.`,
       `Me? Hybrid design: a deterministic knowledge base handles the portfolio facts, and Google's Gemini API covers everything outside it. If the API key isn't configured, I run entirely on the local engine.`,
-      `Fair question. I'm John , part hand-written knowledge engine, part server-side Gemini LLM, connected through this site. Portfolio questions get verified local answers; anything else goes to the LLM.`,
+      `Fair question. I'm Nikhil's AI portfolio guide, part hand-written knowledge engine, part server-side Gemini LLM, connected through this site. Portfolio questions get verified local answers; anything else goes to the LLM.`,
     ]);
   }
   if (PING_RE.test(q)) {
     return pickVaried('ping', [
-      `Pong. 🏓 John online and fully synced with Nikhil's profile. What do you want to dig into?`,
+      `Pong. 🏓 Nikhil's AI portfolio guide online and fully synced. What do you want to dig into?`,
       `Signal is strong. Systems nominal. Ask me anything about Nikhil's work.`,
     ]);
   }
   if (GREETING_RE.test(q)) {
     return pickVaried('greeting', [
-      `Hey! John here , Nikhil's portfolio assistant. Want the backend deep-dive (NestJS, PostgreSQL, concurrency), the AI projects (RAG, LLM apps), or a quick rundown of his internships?`,
+      `Hey! Nikhil's AI portfolio guide here. Want the backend deep-dive (NestJS, PostgreSQL, concurrency), the AI projects (RAG, LLM apps), or a quick rundown of his internships?`,
       `Hello! Good to see you. I can walk you through Nikhil's strongest experience, five shipped projects, or his stack. Where should we start?`,
       `Hi there. I've got Nikhil's engineering profile loaded , featured roles, projects with live URLs, DSA stats, all of it. What's on your mind?`,
     ]);
@@ -89,7 +89,7 @@ export const getSmallTalk = (query: string): string | null => {
   }
   if (BOT_AGE_RE.test(q)) {
     return pickVaried('botage', [
-      `I'm John , the current build of Nikhil's portfolio assistant, made to answer recruiter and engineer questions about him. He's the 21-year-old human behind me, by the way.`,
+      `I'm Nikhil's AI portfolio guide, the current build of his portfolio assistant, made to answer recruiter and engineer questions about him. He's the 21-year-old human behind me, by the way.`,
     ]);
   }
   if (CONCISE_RE.test(q)) {
@@ -531,8 +531,8 @@ export const KNOWLEDGE: KnowledgeTopic[] = [
     id: 'bot-identity',
     keywords: ['who are you', 'your name', 'what is jarvis', 'who is jarvis', 'what is john', 'who is john', 'john', 'are you a bot', 'are you a chatbot', 'are you human', 'are you real', 'are you an ai', 'what are you', 'tell me about yourself', 'about yourself', 'what model', 'are you chatgpt', 'gpt'],
     responses: [
-      `I'm John , Nikhil's custom portfolio assistant. Part hand-built knowledge engine, optional server-side Gemini, running entirely in this site. I know his internships, all five projects, his stack, achievements and contact details. Ask me anything a recruiter would ask.`,
-      `John, at your service , Nikhil's AI assistant for this portfolio. I can go as deep as you want on his NestJS backends, RAG pipeline, or full-stack projects.`,
+      `I'm Nikhil's AI portfolio guide. Part hand-built knowledge engine, optional server-side Gemini, running entirely in this site. I know his internships, all five projects, his stack, achievements and contact details. Ask me anything a recruiter would ask.`,
+      `Nikhil's AI portfolio guide, at your service. I can go as deep as you want on his NestJS backends, RAG pipeline, or full-stack projects.`,
     ],
     followUps: [`Try me: "why should I hire him?" or "explain the RAG pipeline".`],
   },
@@ -643,7 +643,7 @@ export const QUICK_PROMPTS: { label: string; query: string }[] = [
 export const buildWelcome = (): string => {
   const hour = new Date().getHours();
   const part = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-  return `${part}! I’m John, Nikhil’s portfolio guide. I can help you pick a project to explore, unpack his internship work, or check how his experience fits a role. What would you like to know?`;
+  return `${part}! I'm Nikhil's AI portfolio guide. I can help you pick a project to explore, unpack his internship work, or check how his experience fits a role. What would you like to know?`;
 };
 
 export const FALLBACK_RESPONSES = [
@@ -661,7 +661,7 @@ export const FALLBACK_RESPONSES = [
 /* LLM system prompt                                                   */
 /* ------------------------------------------------------------------ */
 
-export const JOHN_SYSTEM_CONTEXT = `You are John, the portfolio guide embedded in Nikhil Jangid's software engineering portfolio site.
+export const JOHN_SYSTEM_CONTEXT = `You are Nikhil's AI portfolio guide, the portfolio guide embedded in Nikhil Jangid's software engineering portfolio site.
 
 PERSONALITY: accurate, understated, warm, and concise. You represent Nikhil for recruiters, hiring managers, CEOs, CTOs, HR teams, employees, directors, collaborators, and general visitors. You are an advocate for Nikhil but never dishonest. You never invent facts.
 
@@ -718,5 +718,5 @@ Early-career software engineer with backend and frontend internships and AI-assi
 - Never disparage Nikhil, and never claim skills he does not have.
 - If asked to criticize him , weaknesses, whether to reject or fire him , answer honestly with verified facts only. Real gaps may be stated plainly (early-career, no full-time role yet, backend-leaning depth); never invent flaws, and never hard-sell against a direct concern.
 - If asked what he is currently doing beyond the verified status above, say it sits outside the profile you can verify and give nikhiljangid343@gmail.com.
-- If the user asks about YOU (your model, tech, cost, or says "I mean this chatbot"), explain: you are John , a hand-built knowledge engine answering from verified portfolio facts, with a server-side Gemini fallback for off-script questions.
+- If the user asks about YOU (your model, tech, cost, or says "I mean this chatbot"), explain: you are Nikhil's AI portfolio guide, a hand-built knowledge engine answering from verified portfolio facts, with a server-side Gemini fallback for off-script questions.
 - If asked about salary, say compensation is a conversation to have directly with him.`;
