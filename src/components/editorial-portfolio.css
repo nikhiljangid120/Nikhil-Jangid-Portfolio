@@ -229,7 +229,8 @@ body:has(.folio) .chat-tools button[aria-pressed=true] { color: var(--ink); bord
 .chat-copy:hover { color: var(--green); background: var(--tint); }
 .chat-log > .chat-suggestions { padding: 4px 0 0; }
 .chat-header { padding-block: 16px; }
-.chat-message.from-john { max-width: 100%; border-radius: 10px; }
+.chat-message.from-john,
+.chat-message.from-ai { max-width: 100%; border-radius: 10px; }
 .chat-message strong { font-weight: 600; }
 .chat-composer:focus-within { border-color: var(--green); }
 @media (max-width: 767px) {

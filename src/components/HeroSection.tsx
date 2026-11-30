@@ -23,8 +23,8 @@ const HeroSection = () => (
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#projects" className="portfolio-button bg-primary text-primary-foreground">Explore my work <ArrowUpRight size={17} /></a>
-            <a href="/Nikhil-Jangid-Resume.pdf" download className="portfolio-button border border-border bg-card text-foreground"><Download size={16} /> Download résumé</a>
-            <button type="button" className="portfolio-button text-muted-foreground" onClick={() => window.dispatchEvent(new CustomEvent('portfolio-chat-open'))}><MessageCircle size={16} /> Ask John</button>
+            <a href="/Nikhil%20Jangid_Resume.pdf" download className="portfolio-button border border-border bg-card text-foreground"><Download size={16} /> Download résumé</a>
+            <button type="button" className="portfolio-button text-muted-foreground" onClick={() => window.dispatchEvent(new CustomEvent('portfolio-chat-open'))}><MessageCircle size={16} /> Ask Nikhil's AI</button>
           </div>
           <div className="mt-7 flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
             <a href="https://github.com/nikhiljangid120" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-primary"><Github size={16} /> GitHub</a>
