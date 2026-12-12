@@ -94,7 +94,7 @@ export default function EditorialPortfolio() {
           <p className="folio-intro-note">Previously an intern at Wisflux Tech Labs and Celebal Technologies. Now exploring AI Engineering and looking for my first full-time software role.</p>
           <div className="folio-intro-links"><a href="#projects" className="folio-primary">Explore my work <ArrowDown size={15} /></a><a href="/Nikhil%20Jangid_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé <ArrowUpRight size={14} /></a><a href={github} target="_blank" rel="noopener noreferrer"><Github size={15} /> GitHub</a></div>
           </div>
-          <div className="folio-intro-foot"><span><Sparkles size={13} /> Currently learning AI Engineering</span><button type="button" onClick={() => setVideoSrc('/nikhil-showreel.mp4')}>▶ Watch 19-second intro</button></div>
+          <div className="folio-intro-foot"><span><Sparkles size={13} /> Currently learning AI Engineering</span><button type="button" onClick={() => setVideoSrc('/nikhil-showreel.mp4')}>▶ Watch 20-second intro</button></div>
         </section>
 
         <section id="projects" className="folio-section folio-work-section">
@@ -135,7 +135,7 @@ export default function EditorialPortfolio() {
                   <p>Unified Model Context Protocol gateway routing tool calls, local workspace servers, and schema validation across LLM clients.</p>
                   <div className="folio-stack"><span>TypeScript</span><span>Node.js</span><span>MCP</span><span>Schema Validation</span></div>
                   <div className="flex gap-3">
-                    <a className="folio-text-link" aria-label="View MCP Gateway on GitHub" href="https://github.com/nikhiljangid120/team-mcp-gateway" target="_blank" rel="noopener noreferrer">View on GitHub <ArrowUpRight size={14} /></a>
+                    <a className="folio-text-link" aria-label="View MCP Gateway on GitHub" href="https://github.com/nikhiljangid120" target="_blank" rel="noopener noreferrer">View on GitHub <ArrowUpRight size={14} /></a>
                   </div>
                 </div>
               </div>
@@ -174,7 +174,7 @@ export default function EditorialPortfolio() {
                     </button>
                   </div>
                   <div className="flex items-center justify-between px-3.5 py-2.5 text-xs font-mono">
-                    <span>00:19 / DEVELOPER INTRO</span>
+                    <span>00:20 / DEVELOPER INTRO</span>
                     <button type="button" onClick={() => setVideoSrc('/nikhil-showreel.mp4')}>▶ Play</button>
                   </div>
                 </div>
